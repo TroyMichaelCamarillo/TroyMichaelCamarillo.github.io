@@ -246,10 +246,47 @@ nav{transition:transform .45s cubic-bezier(.2,.7,.2,1)}nav.hid{transform:transla
 footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-size:14px;padding:22px max(5vw,16px)}
 @media(max-width:900px){.ephead,.comp,.comp:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.comp:nth-of-type(even)>.vis{order:0}.arch{grid-template-columns:minmax(0,1fr)}.db::before,.db::after{display:none}.db{margin-top:0}.bcards{grid-template-columns:minmax(0,1fr)}.hero .wrap,.proj,.lx{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .gal{order:0}.flow{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-10px;transform:translate(50%,50%)}}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.pane.tall{grid-row:auto}.pane.hide{display:none}nav .links a{padding:10px 8px}}
+/* background motion */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx::before{content:"";position:absolute;inset:-56px;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.6px);background-size:28px 28px;animation:pan 30s linear infinite;-webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 30%,transparent 85%);mask-image:radial-gradient(120% 90% at 50% 40%,#000 30%,transparent 85%)}
+.bgfx i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--coral) 20%,transparent) 0%,transparent 62%);animation:drift 26s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){left:-18vmax;top:-10vmax}.bgfx i:nth-child(2){right:-22vmax;top:35vh;animation-duration:34s;animation-delay:-9s}.bgfx i:nth-child(3){left:20vw;bottom:-30vmax;animation-duration:40s;animation-delay:-17s;opacity:.7}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(9vw,-6vh) scale(1.15)}100%{transform:translate(-6vw,8vh) scale(.92)}}
+@keyframes pan{to{transform:translate(28px,28px)}}
+.hfx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.dark,.contact{position:relative;isolation:isolate;overflow:hidden}
+.dark::before,.contact::before{content:"";position:absolute;inset:-48px;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;animation:grid 18s linear infinite;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+@keyframes grid{to{transform:translate(48px,48px)}}
+.contact::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:60vmax;height:60vmax;right:-20vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,#ff4a1c40,transparent 60%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-8vw,10vh) scale(1.2);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.bgfx::before,.bgfx i,.dark::before,.contact::before,.contact::after{animation:none!important}}
+/* lightbox */
+.track img,.cert img{cursor:zoom-in}
+.track figure{position:relative}
+.track figure::after{content:"Tap to view";position:absolute;top:10px;right:10px;font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:8px;background:#121212cc;color:#fff;pointer-events:none;opacity:0;transition:opacity .25s}
+.gal:hover .track figure::after{opacity:1}@media(hover:none){.track figure::after{opacity:.85}}
+.lb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0a0af2;color:#f2f2f2;overflow:hidden}
+.lb::backdrop{background:#000b}
+.lb[open]{animation:lbin .3s cubic-bezier(.2,.7,.2,1)}@keyframes lbin{from{opacity:0}}
+.lbstage{position:absolute;inset:0;display:flex;overflow:auto;padding:64px 72px 92px;overscroll-behavior:contain}
+.lbstage figure{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lbstage img{display:block;max-width:min(100%,1600px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:10px;box-shadow:0 30px 80px -20px #000;cursor:zoom-in;background:#121212}
+.lbstage img.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1)}@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.lb.z .lbstage{padding:16px}.lb.z .lbstage img{max-width:none;max-height:none;cursor:zoom-out}.lb.z .lbbar,.lb.z .lbnav{opacity:0;pointer-events:none}
+.lbbar{position:absolute;left:0;right:0;bottom:0;padding:14px max(5vw,16px) 20px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;background:linear-gradient(transparent,#0a0a0a);pointer-events:none;transition:opacity .2s}
+.lbbar b{font:600 15px Inter}.lbbar span{font-size:13px;color:#a8a8a8}
+.lbtop{position:absolute;top:12px;left:16px;right:12px;display:flex;justify-content:space-between;align-items:center;font:13px "JetBrains Mono",monospace;color:#a8a8a8;pointer-events:none}
+.lbbtn{pointer-events:auto;width:48px;height:48px;border-radius:12px;border:1px solid #ffffff2e;background:#1c1c1ccc;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.lbbtn:hover{background:#ff4a1c;border-color:#ff4a1c}
+.lbnav{position:absolute;top:50%;transform:translateY(-50%);transition:opacity .2s}.lbnav.p{left:12px}.lbnav.n{right:12px}
+.lbnav[hidden]{display:none}
+@media(max-width:600px){.lbstage{padding:60px 8px 96px}.lbnav{top:auto;bottom:64px;transform:none}}
+@media (prefers-reduced-motion:reduce){.lb[open],.lbstage img.pop{animation:none}}
 </style>
 </head>
 <body>
 <div class="prog" id="prog"></div>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>troy</a>
   <div class="links">
@@ -257,11 +294,11 @@ footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-si
   </div>
 </div></nav>
 
-<header class="hero band" id="top"><div class="wrap">
+<header class="hero band" id="top"><canvas class="hfx" id="hfx" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <h1>Hi, I'm Troy Camarillo.</h1>
     <p class="role">Full-stack &amp; game developer · Linux power user · AI &amp; agent builder</p>
-    <p>I build web apps, real-time systems and Unity games across C#, TypeScript and several frameworks. Based in Makati City, studying at the University of Makati, and shipping faster by living in the terminal and putting AI agents to work.</p>
+    <p>I build web apps, real-time systems and Unity games across C#, TypeScript and several frameworks. Based in Taguig City, studying at the University of Makati, and shipping faster by living in the terminal and putting AI agents to work.</p>
     <div class="cta"><a class="btn p" href="#eaglepoint">See EaglePoint</a><a class="btn s" href="#contact">Get in touch</a></div>
     <div class="facts">
       <div><b>3 apps</b><span>in EaglePoint</span></div>
@@ -499,10 +536,18 @@ port() { ss -ltnp | rg ":$1\b"; }</pre>
   <div class="clinks">
     <a href="https://github.com/TroyMichaelCamarillo">GitHub</a>
     <a href="https://www.linkedin.com/">LinkedIn</a>
-    <a href="#contact">you@example.com</a>
+    <a href="https://troymichaelcamarillo.github.io/" style="overflow-wrap:anywhere">troymichaelcamarillo.github.io</a>
   </div>
 </div></section>
 <footer><div class="wrap">© 2026 Troy Michael Camarillo · Built on Linux.</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Image viewer">
+  <div class="lbstage" id="lbstage"><figure><img id="lbimg" alt=""></figure></div>
+  <div class="lbtop"><span id="lbcnt"></span><button type="button" class="lbbtn" id="lbx" aria-label="Close viewer">✕</button></div>
+  <button type="button" class="lbbtn lbnav p" id="lbp" aria-label="Previous image">‹</button>
+  <button type="button" class="lbbtn lbnav n" id="lbn" aria-label="Next image">›</button>
+  <div class="lbbar"><b id="lbcap"></b><span>Tap the image to zoom · Esc to close</span></div>
+</dialog>
 
 <script>
 {
@@ -679,6 +724,57 @@ const anim=()=>{if(reduce||!fs.querySelector('circle'))return;
  fs.insertAdjacentHTML('beforeend',`<g><circle r="9" fill="#ffffff" stroke="#121212" stroke-width="2.5"><animateMotion dur="16s" repeatCount="indefinite" path="${d}"/></circle></g>`)};
 new MutationObserver(()=>{if(!fs.dataset.busy){fs.dataset.busy=1;anim();setTimeout(()=>delete fs.dataset.busy,0)}}).observe(fs,{childList:true});
 anim();
+}
+</script>
+<script>
+{
+// image lightbox
+const lb=document.getElementById('lb'),stage=document.getElementById('lbstage'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap'),cnt=document.getElementById('lbcnt'),bp=document.getElementById('lbp'),bn=document.getElementById('lbn');
+let G=null,gi=0;
+const groups=[...document.querySelectorAll('.track')].map(t=>({t,items:[...t.querySelectorAll('figure')].map(f=>{const i=f.querySelector('img');return{src:i.getAttribute('src'),alt:i.alt,cap:f.querySelector('figcaption')?.textContent||i.alt}})}));
+const ci=document.querySelector('.cert img');
+if(ci)groups.push({t:null,items:[{src:ci.getAttribute('src'),alt:ci.alt,cap:'IT Specialist: Databases certificate'}]});
+const unzoom=()=>{lb.classList.remove('z');im.style.width=''};
+const show=()=>{const it=G.items[gi],n=G.items.length;unzoom();im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop');im.src=it.src;im.alt=it.alt;cap.textContent=it.cap;cnt.textContent=n>1?`${gi+1} / ${n}`:'';bp.hidden=bn.hidden=n<2};
+const step=d=>{if(!G||G.items.length<2)return;gi=(gi+d+G.items.length)%G.items.length;show()};
+const open=(g,i)=>{G=g;gi=i;show();try{lb.showModal()}catch(e){lb.setAttribute('open','')}document.documentElement.style.overflow='hidden'};
+lb.addEventListener('close',()=>{document.documentElement.style.overflow='';unzoom();if(G&&G.t)G.t.scrollTo({left:gi*G.t.clientWidth})});
+groups.forEach(g=>{
+ if(g.t){g.t.querySelectorAll('img').forEach((img,i)=>img.addEventListener('click',()=>open(g,i)));
+  g.t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();open(g,Math.round(g.t.scrollLeft/g.t.clientWidth))}})}
+ else ci.addEventListener('click',()=>open(g,0));
+});
+bp.addEventListener('click',()=>step(-1));bn.addEventListener('click',()=>step(1));
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===stage||e.target.tagName==='FIGURE')lb.close()});
+im.addEventListener('click',e=>{
+ if(lb.classList.contains('z')){unzoom();return}
+ const r=im.getBoundingClientRect(),rx=(e.clientX-r.left)/r.width,ry=(e.clientY-r.top)/r.height,w=Math.max(r.width*2.2,Math.min(im.naturalWidth||0,2400));
+ lb.classList.add('z');im.style.width=w+'px';
+ requestAnimationFrame(()=>{stage.scrollLeft=rx*stage.scrollWidth-stage.clientWidth/2;stage.scrollTop=ry*stage.scrollHeight-stage.clientHeight/2});
+});
+let tx=0,ty=0;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(lb.classList.contains('z'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.3)lb.close()},{passive:true});
+
+// hero constellation
+const cv=document.getElementById('hfx'),ctx=cv.getContext('2d'),hero=document.getElementById('top'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,ps=[],mx=-1e4,my=-1e4,run=false,raf=0;
+const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.max(24,Math.min(90,W*H/13000)));ps=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.7}));if(!run)draw()};
+const draw=()=>{ctx.clearRect(0,0,W,H);const L=120;
+ for(const p of ps){if(!reduce){p.x+=p.vx;p.y+=p.vy;const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<14400){const f=(1-Math.sqrt(d2)/120)*.6;p.x+=dx/120*f;p.y+=dy/120*f}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10}}
+ for(let i=0;i<ps.length;i++){const a=ps[i];for(let j=i+1;j<ps.length;j++){const b=ps[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);if(d<L){ctx.strokeStyle=`rgba(255,106,69,${(1-d/L)*.22})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+  const dm=Math.hypot(a.x-mx,a.y-my);if(dm<170){ctx.strokeStyle=`rgba(255,255,255,${(1-dm/170)*.25})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mx,my);ctx.stroke()}
+  ctx.fillStyle='rgba(255,106,69,.7)';ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fill()}
+ if(run)raf=requestAnimationFrame(draw)};
+const cro=new ResizeObserver(size);cro.observe(cv);
+if(!reduce){
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;raf=requestAnimationFrame(draw)}else if(!v){run=false;cancelAnimationFrame(raf)}}).observe(hero);
+ hero.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top},{passive:true});
+ hero.addEventListener('mouseleave',()=>{mx=my=-1e4});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;cancelAnimationFrame(raf)}else if(hero.getBoundingClientRect().bottom>0){run=true;raf=requestAnimationFrame(draw)}});
+}
 }
 </script>
 </body>
