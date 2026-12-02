@@ -189,11 +189,11 @@ nav .links a.act::after{transform:scaleX(1)}
 nav{transition:transform .45s cubic-bezier(.2,.7,.2,1)}nav.hid{transform:translateY(-100%)}
 .js .rv.split{opacity:1;transform:none}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.w>span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--wi)*45ms)}
-.split.in .w>span{transform:none}
+.w>span{display:inline-block;}.js .w>span{transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--wi)*45ms)}
+.js .split.in .w>span{transform:none}
 .mag{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .2s,background .2s,color .2s}
 .gal{transform-style:preserve-3d;will-change:transform}
-.grid:has(>.card:hover)>.card:not(:hover),.flow:has(>.step:hover)>.step:not(:hover),.arch:has(>.app:hover)>.app:not(:hover){opacity:.5}
+@media(hover:hover){.grid:has(>.card:hover)>.card:not(:hover),.flow:has(>.step:hover)>.step:not(:hover),.arch:has(>.app:hover)>.app:not(:hover){opacity:.5}}
 .grid>.card,.flow>.step,.arch>.app{transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,background .3s}
 .app:hover{background:var(--teal)}.app:hover span,.app:hover small{color:#fff}
 .ti{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}.ti:hover{transform:translateX(6px);border-color:var(--ink)}
@@ -205,6 +205,9 @@ nav{transition:transform .45s cubic-bezier(.2,.7,.2,1)}nav.hid{transform:transla
 .badge{transition:transform .25s}.badge:hover{transform:translateY(-3px)}
 .myrole{transition:transform .3s}.myrole:hover{transform:translateX(4px)}
 .cover li{transition:background .2s,transform .2s}.cover li:hover{background:#ffffff40;transform:translateY(-2px)}
+@media(hover:none){.card:hover,.step:hover,.app:hover,.pt:hover,.ti:hover,.tag:hover,.badge:hover,.myrole:hover,.cover li:hover,.btn:hover,.clinks a:hover{transform:none;box-shadow:none}.gal:hover .track img{transform:none}.app:hover{background:var(--deep)}}
+@media(max-width:600px){nav .links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.term pre{font-size:12px}}
+@media(max-width:400px){.pane{font-size:11.5px;padding:10px 11px}}
 @media (prefers-reduced-motion:reduce){.w>span{transform:none!important}nav.hid{transform:none}}
 /* stack */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:32px}
@@ -552,7 +555,7 @@ const drawF=()=>{const W=fs.clientWidth,H=fs.clientHeight;if(!W)return;const col
  const ck=new Set([0,8,9,17]);let seg='';
  for(let i=0;i<17;i++){const[a,b]=[pts[i],pts[i+1]];const on=(i===8);seg+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${on?'#ffffff':'#e8f2ea'}" stroke-width="3" ${on?'':'stroke-dasharray="7 6" opacity=".75"'} stroke-linecap="round"/>`}
  const nodes=pts.map(([x,y],i)=>`<g class="hole"><title>Hole ${i+1} · ${ck.has(i)?'sync checkpoint':'offline scoring'}</title><circle cx="${x}" cy="${y}" r="${ck.has(i)?17:14}" fill="${ck.has(i)?'#ff4a1c':'#f3f7f2'}" stroke="#0e2a1c" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="${ck.has(i)?'#ffffff':'#183d2a'}" pointer-events="none">${i+1}</text></g>`).join('');
- fs.innerHTML=`<rect x="${W-112}" y="10" width="102" height="26" rx="6" fill="#0e2a1c" opacity=".7"/><text x="${W-61}" y="28" text-anchor="middle" font-family="Inter" font-size="12" fill="#e6e6e6">18 holes</text>`+seg+nodes};
+ fs.innerHTML=(cols===3?``:`<rect x="${W-112}" y="10" width="102" height="26" rx="6" fill="#0e2a1c" opacity=".7"/><text x="${W-61}" y="28" text-anchor="middle" font-family="Inter" font-size="12" fill="#e6e6e6">18 holes</text>`)+seg+nodes};
 const fro=new ResizeObserver(drawF);fro.observe(fs);
 const go=(t,d)=>{const w=t.clientWidth,i=Math.round(t.scrollLeft/w)+d,n=t.children.length;t.scrollTo({left:((i+n)%n)*w,behavior:'smooth'})};
 document.querySelectorAll('.gnav button').forEach(b=>b.addEventListener('click',()=>go(document.getElementById(b.dataset.t),+b.dataset.d)));
