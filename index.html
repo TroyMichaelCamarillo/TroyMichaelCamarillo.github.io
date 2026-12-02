@@ -137,6 +137,7 @@ nav .links a:hover,nav .links a:focus-visible{background:#ffffff14;color:#fff}
 .sec div{height:8px;border-radius:4px;background:var(--tagbg)}.sec i{display:block;width:100%;height:100%;border-radius:4px;background:var(--teal)}
 .cert dl,.hack dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}.cert dt,.hack dt{color:var(--mute)}.cert dd,.hack dd{margin:0}
 .hack h3{font-size:22px;margin:4px 0 12px}
+#hgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 @media(max-width:700px){.card.cert{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr) 3em}.sec div{grid-column:1/-1;grid-row:2}}
 .hero,.dark,.mine,.app,nav,.ws,.term,.phi,.contact,footer{--acct:#ff6a45}
 /* motion */
@@ -668,14 +669,13 @@ const A=[
 ];
 document.getElementById('agrid').innerHTML=A.map(([h,p,t])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="tags">${t.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
 
-const slot=(kind,rows)=>`<div class="card slot"><span class="ph">Placeholder</span><h3>${esc(kind)}</h3><dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
-document.getElementById('hgrid').innerHTML=`<div class="card hack"><div class="kind">Hackathon · 2026</div><h3>Icon Hackathon 2026</h3><dl><dt>Event</dt><dd>Icon Hackathon</dd><dt>Year</dt><dd>2026</dd></dl><p class="note">Project, team role and result to be added.</p></div>`+slot('Next hackathon',[['Event','Organiser, city or online'],['Built','What the team made'],['Result','Award or placement']]);
+document.getElementById('hgrid').innerHTML=`<div class="card hack"><div class="kind">Hackathon · 2026</div><h3>Icon Hackathon 2026</h3><dl><dt>Event</dt><dd>Icon Hackathon</dd><dt>Year</dt><dd>2026</dd></dl></div>`;
 const SEC=['Database Design','Database Object Management','Data Retrieval','Data Manipulation','Troubleshooting'];
 document.getElementById('cgrid').innerHTML=`<div class="card cert"><img src="img/cert-its-databases.webp" alt="Information Technology Specialist certificate in Databases awarded to Troy Michael Escalante Camarillo" loading="lazy">
  <div><div class="kind">Certiport · Pearson</div><h3>IT Specialist: Databases</h3>
  <div class="score"><b>1000</b><span>/ 1000 · passing score 700</span></div>
  <div class="secs">${SEC.map(x=>`<div class="sec"><span>${esc(x)}</span><div><i></i></div><span>100%</span></div>`).join('')}</div>
- <dl><dt>Issued</dt><dd>November 16, 2026</dd><dt>Valid until</dt><dd>November 2031</dd><dt>Verify</dt><dd>Code <code>wBuzE-2FvB</code> at <a href="https://verify.certiport.com">verify.certiport.com</a></dd></dl></div></div>`+slot('Next certification',[['Issuer','Organisation'],['Issued','Month year'],['Verify','Credential link']]);
+ <dl><dt>Issued</dt><dd>November 16, 2026</dd><dt>Valid until</dt><dd>November 2031</dd><dt>Verify</dt><dd>Code <code>wBuzE-2FvB</code> at <a href="https://verify.certiport.com">verify.certiport.com</a></dd></dl></div></div>`;
 
 const cb=document.getElementById('copy');
 cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('dots').textContent);cb.textContent='Copied'}catch(e){cb.textContent='Copy blocked'}setTimeout(()=>cb.textContent='Copy',1600)});
