@@ -282,6 +282,15 @@ footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-si
 .lbnav[hidden]{display:none}
 @media(max-width:600px){.lbstage{padding:60px 8px 96px}.lbnav{top:auto;bottom:64px;transform:none}}
 @media (prefers-reduced-motion:reduce){.lb[open],.lbstage img.pop{animation:none}}
+/* sticky stack: cards pin, the next slides over, extra scroll between */
+@media(min-width:900px){
+.stk{position:sticky;top:88px;margin-bottom:32vh;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,40px);background:var(--card);box-shadow:0 -24px 60px -36px #0008;transform-origin:50% 0;align-content:center}
+.ep .stk{background:var(--bg)}
+.stk:last-child{margin-bottom:0}
+.stk::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none}
+.stkwrap{margin-top:clamp(28px,4vw,48px)}
+#plist{margin-top:28px}
+}
 </style>
 </head>
 <body>
@@ -775,6 +784,29 @@ if(!reduce){
  hero.addEventListener('mouseleave',()=>{mx=my=-1e4});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;cancelAnimationFrame(raf)}else if(hero.getBoundingClientRect().bottom>0){run=true;raf=requestAnimationFrame(draw)}});
 }
+}
+</script>
+<script>
+{
+// sticky stacking cards
+const mq=matchMedia('(min-width:900px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const comps=[...document.querySelectorAll('#eaglepoint .comp')];
+if(comps.length){const w=document.createElement('div');w.className='stkwrap';comps[0].before(w);comps.forEach(c=>w.appendChild(c))}
+const sets=[[...document.querySelectorAll('#plist>.proj')],comps].filter(cs=>cs.length>1);
+let on=false,q=0,rt=0;
+const tick=()=>{if(!on||reduce)return;const vh=innerHeight;
+ sets.forEach(cs=>cs.forEach((c,i)=>{const n=cs[i+1];if(!n)return;const t=parseFloat(c.style.top)||0,nt=n.getBoundingClientRect().top,p=Math.min(1,Math.max(0,1-(nt-t)/Math.max(1,vh-t)));
+  c.style.transform=p>0?`scale(${(1-p*.06).toFixed(4)})`:'';c.style.setProperty('--dim',(p*.45).toFixed(3))}))};
+const layout=()=>{on=mq.matches;const vh=innerHeight;
+ sets.forEach(cs=>{cs.forEach(c=>{c.classList.toggle('stk',on);c.style.minHeight='';c.style.top='';c.style.transform='';c.style.removeProperty('--dim')});
+  if(!on)return;const mh=Math.max(...cs.map(c=>c.offsetHeight));
+  cs.forEach((c,i)=>{c.style.minHeight=mh+'px';c.style.top=Math.min(84+i*16,vh-mh-24+i*16)+'px'})});
+ tick()};
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;tick()})},{passive:true});
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+mq.addEventListener('change',layout);
+if(document.fonts)document.fonts.ready.then(layout);
+layout();
 }
 </script>
 </body>
