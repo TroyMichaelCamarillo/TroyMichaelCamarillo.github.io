@@ -461,7 +461,7 @@ footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-si
 
 <section class="band" id="projects"><div class="wrap">
   <h2>More projects</h2>
-  <p class="lede">A jazz bar POS and CMS, an AI-powered study tool, a rhythm game and a character-based action game, all built in teams. Swipe or use the arrows to page through screens.</p>
+  <p class="lede">A jazz bar POS and CMS, a research website for UP Marine Science students, an AI-powered study tool, a rhythm game and a character-based action game. Swipe or use the arrows to page through screens.</p>
   <div id="plist"></div>
   </div></section>
 
@@ -578,6 +578,11 @@ const P=[
   pts:['Admin console as the venue CMS: menu, recipes, inventory, staff, stations, tables and settings','Live sales dashboard with best sellers, station health and items needing attention','Event hub for gigs and posters, with a public read-only calendar','Tablet-first floor POS, bar and kitchen displays and team chat, built with a shared NativeWind design system'],
   tags:['TypeScript','Expo','React Native Web','NativeWind','TanStack Query','Zustand','Zod','Supabase','Turborepo'],
   shots:[['md_admin','Admin console dashboard'],['md_floor','Waiter floor plan'],['md_bar','Bar display board'],['md_chat','Team chat'],['md_login','Staff login']]},
+ {id:'pr',kind:'Website · Research · Client project',name:'Pasig River Biodiversity',role:'Web developer for a group of UP Marine Science students',repo:'https://github.com/TroyMichaelCamarillo/PASIG',live:'https://troymichaelcamarillo.github.io/PASIG/',
+  blurb:'Marine Science majors from the University of the Philippines asked me to turn their research on the Pasig River into a public website. It explains how the river lost its biodiversity, what has been done about it and how people can help.',
+  pts:['Six pages: the river and its biodiversity loss, the problem, progress made, support and donate, blog and the team','Before-and-after history of the river, the PAREX controversy and a full reference list','Rehabilitation projects such as the PRRP in a sourced carousel, plus a projects map and biodiversity hotspots','Hand-written HTML and CSS with vanilla JavaScript for carousels and side navigation, hosted on GitHub Pages'],
+  tags:['HTML','CSS','JavaScript','GitHub Pages'],
+  shots:[['pr_home','Home page'],['pr_problem','The Problem: before and after'],['pr_progress','Progress made: rehabilitation projects']]},
  {id:'bb',kind:'Web app · AI · Team project',name:'BrainBurst',repo:'https://github.com/CPCNarido/BrainBurstv',
   blurb:'A quiz and flashcard maker for students and professors. Describe a topic, pick a grade level and item count, and the AI Quiz Generator drafts a full quiz in seconds.',
   pts:['AI quiz generation through the OpenAI SDK and Google Vertex AI','Student and professor roles with ASP.NET Identity','Flashcard study mode, timed quizzes, score records and reviews','Data model and migrations managed with Entity Framework Core'],
@@ -607,7 +612,7 @@ document.getElementById('plist').innerHTML=P.map(p=>`
    <div class="kind">${esc(p.kind)}</div><h3>${esc(p.name)}</h3>${p.role?`<p class="myrole"><b>My role:</b> ${esc(p.role)}</p>`:''}<p>${esc(p.blurb)}</p>
    <ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
    <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-   <a class="repo" href="${esc(p.repo)}">View repository →</a>
+   <div class="rlinks">${p.live?`<a class="repo" href="${esc(p.live)}">Visit the live site →</a>`:''}<a class="repo" href="${esc(p.repo)}">View repository →</a></div>
   </div>
  </article>`).join('');
 
