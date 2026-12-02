@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troy Camarillo — Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Crect x='10' y='10' width='12' height='12' rx='3.5' fill='%23ff4a1c'/%3E%3Cpath d='M29 14h9v11h9v8h-9v10c0 3 1.5 4 4 4h5v8h-7c-7.5 0-11-4-11-11V33h-5v-8h5z' fill='%23ffffff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -242,7 +244,10 @@ nav{transition:transform .45s cubic-bezier(.2,.7,.2,1)}nav.hid{transform:transla
 .contact .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .contact p{color:#c8c8c8}.contact h2{font-size:clamp(34px,5vw,56px);max-width:16ch}
 .clinks{display:flex;gap:10px;flex-wrap:wrap}
-.clinks a{background:var(--teal);color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;font-weight:600}
+.clinks a{background:var(--teal);color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:10px;font-weight:600;overflow-wrap:anywhere}
+.clinks svg{width:18px;height:18px;flex:none}
+.clinks{max-width:620px}
+footer a{color:#e6e6e6}
 footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-size:14px;padding:22px max(5vw,16px)}
 @media(max-width:900px){.ephead,.comp,.comp:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.comp:nth-of-type(even)>.vis{order:0}.arch{grid-template-columns:minmax(0,1fr)}.db::before,.db::after{display:none}.db{margin-top:0}.bcards{grid-template-columns:minmax(0,1fr)}.hero .wrap,.proj,.lx{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) .gal{order:0}.flow{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-10px;transform:translate(50%,50%)}}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.pane.tall{grid-row:auto}.pane.hide{display:none}nav .links a{padding:10px 8px}}
@@ -543,12 +548,14 @@ port() { ss -ltnp | rg ":$1\b"; }</pre>
     <p style="margin:12px 0 0;max-width:46ch">Open to internships, junior roles, freelance work and hackathon teams.</p>
   </div>
   <div class="clinks">
-    <a href="https://github.com/TroyMichaelCamarillo">GitHub</a>
-    <a href="https://www.linkedin.com/">LinkedIn</a>
-    <a href="https://troymichaelcamarillo.github.io/" style="overflow-wrap:anywhere">troymichaelcamarillo.github.io</a>
+    <a href="mailto:troymichael20040909@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>troymichael20040909@gmail.com</a>
+    <a href="tel:+639669752017"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0966 975 2017</a>
+    <a href="https://www.facebook.com/iyort09"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg>Facebook</a>
+    <a href="https://www.linkedin.com/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h3.8v1.7c.6-1 1.9-2 3.9-2 3.3 0 4.3 2.1 4.3 5V21h-4v-5.4c0-1.4-.3-2.8-2-2.8s-2 1.3-2 2.8V21h-4z"/></svg>LinkedIn</a>
+    <a href="https://github.com/TroyMichaelCamarillo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
   </div>
 </div></section>
-<footer><div class="wrap">© 2026 Troy Michael Camarillo · Built on Linux.</div></footer>
+<footer><div class="wrap">© 2026 Troy Michael Camarillo · <a href="https://troymichaelcamarillo.github.io/">troymichaelcamarillo.github.io</a> · Built on Linux.</div></footer>
 
 <dialog class="lb" id="lb" aria-label="Image viewer">
   <div class="lbstage" id="lbstage"><figure><img id="lbimg" alt=""></figure></div>
