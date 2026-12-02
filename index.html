@@ -264,7 +264,7 @@ footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-si
 .track img,.cert img{cursor:zoom-in}
 .track figure{position:relative}
 .track figure::after{content:"Tap to view";position:absolute;top:10px;right:10px;font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:8px;background:#121212cc;color:#fff;pointer-events:none;opacity:0;transition:opacity .25s}
-.gal:hover .track figure::after{opacity:1}@media(hover:none){.track figure::after{opacity:.85}}
+.gal:hover .track figure::after{opacity:1}@media(hover:none){.track figure:first-child::after{opacity:.85}.track.seen figure::after{opacity:0}}
 .lb{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0a0af2;color:#f2f2f2;overflow:hidden}
 .lb::backdrop{background:#000b}
 .lb[open]{animation:lbin .3s cubic-bezier(.2,.7,.2,1)}@keyframes lbin{from{opacity:0}}
@@ -284,9 +284,9 @@ footer{background:var(--deep);color:#a8a8a8;border-top:1px solid #2e2e2e;font-si
 @media (prefers-reduced-motion:reduce){.lb[open],.lbstage img.pop{animation:none}}
 /* sticky stack: cards pin, the next slides over, extra scroll between */
 @media(min-width:900px){
-.stk{position:sticky;top:88px;margin-bottom:32vh;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3vw,40px);background:var(--card);box-shadow:0 -24px 60px -36px #0008;transform-origin:50% 0;align-content:center}
+.stk{position:sticky;top:88px;margin-bottom:0;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2.2vw,32px);transition:top .45s cubic-bezier(.2,.7,.2,1);background:var(--card);box-shadow:0 -24px 60px -36px #0008;transform-origin:50% 0;align-content:center}
 .ep .stk{background:var(--bg)}
-.stk:last-child{margin-bottom:0}
+.stkgap{height:32vh}
 .stk::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#000;opacity:var(--dim,0);pointer-events:none}
 .stkwrap{margin-top:clamp(28px,4vw,48px)}
 #plist{margin-top:28px}
@@ -747,6 +747,7 @@ const unzoom=()=>{lb.classList.remove('z');im.style.width=''};
 const show=()=>{const it=G.items[gi],n=G.items.length;unzoom();im.classList.remove('pop');void im.offsetWidth;im.classList.add('pop');im.src=it.src;im.alt=it.alt;cap.textContent=it.cap;cnt.textContent=n>1?`${gi+1} / ${n}`:'';bp.hidden=bn.hidden=n<2};
 const step=d=>{if(!G||G.items.length<2)return;gi=(gi+d+G.items.length)%G.items.length;show()};
 const open=(g,i)=>{G=g;gi=i;show();try{lb.showModal()}catch(e){lb.setAttribute('open','')}document.documentElement.style.overflow='hidden'};
+document.querySelectorAll('.track').forEach(t=>t.addEventListener('touchstart',()=>t.classList.add('seen'),{once:true,passive:true}));
 lb.addEventListener('close',()=>{document.documentElement.style.overflow='';unzoom();if(G&&G.t)G.t.scrollTo({left:gi*G.t.clientWidth})});
 groups.forEach(g=>{
  if(g.t){g.t.querySelectorAll('img').forEach((img,i)=>img.addEventListener('click',()=>open(g,i)));
@@ -793,15 +794,22 @@ const mq=matchMedia('(min-width:900px)'),reduce=matchMedia('(prefers-reduced-mot
 const comps=[...document.querySelectorAll('#eaglepoint .comp')];
 if(comps.length){const w=document.createElement('div');w.className='stkwrap';comps[0].before(w);comps.forEach(c=>w.appendChild(c))}
 const sets=[[...document.querySelectorAll('#plist>.proj')],comps].filter(cs=>cs.length>1);
-let on=false,q=0,rt=0;
-const tick=()=>{if(!on||reduce)return;const vh=innerHeight;
- sets.forEach(cs=>cs.forEach((c,i)=>{const n=cs[i+1];if(!n)return;const t=parseFloat(c.style.top)||0,nt=n.getBoundingClientRect().top,p=Math.min(1,Math.max(0,1-(nt-t)/Math.max(1,vh-t)));
-  c.style.transform=p>0?`scale(${(1-p*.06).toFixed(4)})`:'';c.style.setProperty('--dim',(p*.45).toFixed(3))}))};
-const layout=()=>{on=mq.matches;const vh=innerHeight;
- sets.forEach(cs=>{cs.forEach(c=>{c.classList.toggle('stk',on);c.style.minHeight='';c.style.top='';c.style.transform='';c.style.removeProperty('--dim')});
-  if(!on)return;const mh=Math.max(...cs.map(c=>c.offsetHeight));
-  cs.forEach((c,i)=>{c.style.minHeight=mh+'px';c.style.top=Math.min(84+i*16,vh-mh-24+i*16)+'px'})});
+const live=new Set();let q=0,rt=0;
+// a covered card dims and shrinks; if it is taller than the card over it, it fades out so its bottom never shows below
+const tick=()=>{if(reduce)return;const vh=innerHeight;
+ sets.forEach(cs=>{if(!live.has(cs))return;cs.forEach((c,i)=>{const n=cs[i+1];if(!n)return;const t=parseFloat(getComputedStyle(c).top)||0,nt=n.getBoundingClientRect().top,p=Math.min(1,Math.max(0,1-(nt-t)/Math.max(1,vh-t)));
+  c.style.transform=p>0?`scale(${(1-p*.06).toFixed(4)})`:'';c.style.setProperty('--dim',(p*.45).toFixed(3));
+  const a=c.getBoundingClientRect(),b=n.getBoundingClientRect();c.style.opacity=p>.6&&a.bottom>b.bottom-4?String(1-Math.min(1,Math.max(0,(p-.6)/.25))):''})})};
+// pin a group only where its tallest card fits on screen below the nav; otherwise it scrolls normally
+const layout=()=>{const vh=innerHeight;live.clear();document.querySelectorAll('.stkgap').forEach(g=>g.remove());
+ sets.forEach(cs=>{cs.forEach(c=>{c.classList.toggle('stk',mq.matches);c.style.top='';c.style.transform='';c.style.opacity='';c.style.removeProperty('--dim')});
+  if(!mq.matches)return;const mh=Math.max(...cs.map(c=>c.offsetHeight));
+  if(mh>vh-20-12*(cs.length-1)-16){cs.forEach(c=>c.classList.remove('stk'));return}
+  live.add(cs);cs.forEach((c,i)=>{c.style.top=`calc(${20+i*12}px + var(--nv,64px))`;if(i<cs.length-1)c.insertAdjacentHTML('afterend','<div class="stkgap" aria-hidden="true"></div>')})});
  tick()};
+// cards sit just under the nav while it shows and rise to the top when it hides on scroll down
+const navEl=document.querySelector('body>nav'),setNv=()=>document.documentElement.style.setProperty('--nv',navEl.classList.contains('hid')?'0px':navEl.offsetHeight+'px');
+new MutationObserver(setNv).observe(navEl,{attributes:true,attributeFilter:['class']});setNv();
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;tick()})},{passive:true});
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
 mq.addEventListener('change',layout);
